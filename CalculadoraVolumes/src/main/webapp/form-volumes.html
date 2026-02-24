@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Volumes 3D</title>
+<style>
+/* Estilização Geral */
+body {
+	font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+	background: #f0f2f5;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	margin: 0;
+	color: #333;
+}
+
+.container {
+	background: #ffffff;
+	padding: 2rem;
+	border-radius: 20px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+	width: 100%;
+	max-width: 400px;
+	text-align: center;
+}
+
+h1 {
+	font-size: 1.5rem;
+	color: #1a73e8;
+	margin-bottom: 1.5rem;
+}
+
+/* Melhorando o campo de entrada */
+.input-group {
+	margin-bottom: 1.5rem;
+	text-align: left;
+}
+
+label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+	font-size: 0.9rem;
+}
+
+input[type="number"] {
+	width: 100%;
+	padding: 12px;
+	border: 2px solid #e1e4e8;
+	border-radius: 10px;
+	box-sizing: border-box;
+	transition: border-color 0.3s;
+	font-size: 1rem;
+}
+
+input[type="number"]:focus {
+	border-color: #1a73e8;
+	outline: none;
+}
+
+/* Estilizando as Opções (Radios) */
+.options-group {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 1.5rem;
+}
+
+.radio-option {
+	flex: 1;
+	position: relative;
+}
+
+.radio-option input {
+	display: none; /* Esconde o círculo padrão */
+}
+
+.radio-option label {
+	display: block;
+	background: #f8f9fa;
+	padding: 10px;
+	border: 2px solid #e1e4e8;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: all 0.3s;
+	text-align: center;
+}
+
+.radio-option input:checked+label {
+	background: #e8f0fe;
+	border-color: #1a73e8;
+	color: #1a73e8;
+}
+
+/* Botão de Calcular */
+.btn-submit {
+	width: 100%;
+	background: #1a73e8;
+	color: white;
+	border: none;
+	padding: 14px;
+	border-radius: 10px;
+	font-size: 1rem;
+	font-weight: bold;
+	cursor: pointer;
+	transition: background 0.3s, transform 0.2s;
+}
+
+.btn-submit:hover {
+	background: #1557b0;
+	transform: translateY(-2px);
+}
+
+.btn-submit:active {
+	transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+	<div class="container">
+		<h1>Calculadora 3D</h1>
+
+		<form action="FigurasServlet" method="POST">
+
+			<div class="input-group">
+				<label for="entrada">Medida (Raio ou Aresta):</label> <input
+					type="number" step="0.01" id="entrada" name="entrada"
+					placeholder="Ex: 5.0" required>
+			</div>
+
+			<label>Selecione a Figura:</label>
+			<div class="options-group">
+				<div class="radio-option">
+					<input type="radio" name="figura" value="1" id="cubo" checked>
+					<label for="cubo">Cubo</label>
+				</div>
+				<div class="radio-option">
+					<input type="radio" name="figura" value="2" id="esfera"> <label
+						for="esfera">Esfera</label>
+				</div>
+			</div>
+
+			<button type="submit" class="btn-submit">Calcular Volume</button>
+
+		</form>
+	</div>
+
+</body>
+</html>
